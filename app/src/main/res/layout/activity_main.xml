@@ -1,77 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:background="#F5F5F5"
+    android:background="#F0F4F8"
     android:layoutDirection="rtl">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ماشین حساب اقساط ۵۴"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="#222222"
-        android:gravity="center"
-        android:layout_marginBottom="20dp"/>
+        android:orientation="vertical"
+        android:padding="18dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="مبلغ وام (تومان)"
-        android:textColor="#333333"/>
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ماشین حساب اقساط ۵۴"
+            android:textSize="26sp"
+            android:textColor="#0B3C5D"
+            android:gravity="center"
+            android:layout_marginBottom="18dp"/>
 
-    <EditText
-        android:id="@+id/etAmount"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="numberDecimal"
-        android:hint="مثال: 10000000"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:layout_marginBottom="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="نرخ سود سالانه (%)"
-        android:layout_marginTop="10dp"
-        android:textColor="#333333"/>
+            <TextView
+                android:id="@+id/tvLblAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="مبلغ وام (تومان)"
+                android:textSize="18sp"
+                android:textColor="#334155"/>
 
-    <EditText
-        android:id="@+id/etRate"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="numberDecimal"
-        android:hint="مثال: 18"/>
+            <EditText
+                android:id="@+id/etAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_input"
+                android:inputType="numberDecimal"
+                android:hint="مثال: 10000000"
+                android:textSize="18sp"/>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="مدت بازپرداخت (ماه)"
-        android:layout_marginTop="10dp"
-        android:textColor="#333333"/>
+            <TextView
+                android:id="@+id/tvLblRate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="نرخ سود سالانه (%)"
+                android:textSize="18sp"
+                android:textColor="#334155"/>
 
-    <EditText
-        android:id="@+id/etMonths"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="number"
-        android:hint="مثال: 12"/>
+            <EditText
+                android:id="@+id/etRate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_input"
+                android:inputType="numberDecimal"
+                android:hint="مثال: 18"
+                android:textSize="18sp"/>
 
-    <Button
-        android:id="@+id/btnCalc"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="محاسبه"
-        android:layout_marginTop="20dp"/>
+            <TextView
+                android:id="@+id/tvLblMonths"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="مدت بازپرداخت (ماه)"
+                android:textSize="18sp"
+                android:textColor="#334155"/>
 
-    <TextView
-        android:id="@+id/tvResult"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="18sp"
-        android:textColor="#000000"
-        android:layout_marginTop="20dp"
-        android:lineSpacingExtra="6dp"/>
+            <EditText
+                android:id="@+id/etMonths"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input"
+                android:inputType="number"
+                android:hint="مثال: 12"
+                android:textSize="18sp"/>
+        </LinearLayout>
 
-</LinearLayout>
+        <Button
+            android:id="@+id/btnCalc"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="محاسبه قسط"
+            android:textSize="20sp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_btn"
+            android:layout_marginBottom="18dp"/>
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_result"
+            android:text="نتیجه محاسبه اینجا نمایش داده می‌شود"
+            android:textSize="18sp"
+            android:textColor="#F8FAFC"
+            android:lineSpacingExtra="8dp"/>
+
+    </LinearLayout>
+</ScrollView>

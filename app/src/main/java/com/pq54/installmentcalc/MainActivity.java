@@ -1,5 +1,6 @@
 package com.pq54.installmentcalc;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -13,7 +14,7 @@ import java.util.Locale;
 public class MainActivity extends AppCompatActivity {
     EditText etAmount, etRate, etMonths;
     Button btnCalc;
-    TextView tvResult;
+    TextView tvResult, tvTitle, tvLblAmount, tvLblRate, tvLblMonths;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +26,21 @@ public class MainActivity extends AppCompatActivity {
         etMonths = findViewById(R.id.etMonths);
         btnCalc = findViewById(R.id.btnCalc);
         tvResult = findViewById(R.id.tvResult);
+        tvTitle = findViewById(R.id.tvTitle);
+        tvLblAmount = findViewById(R.id.tvLblAmount);
+        tvLblRate = findViewById(R.id.tvLblRate);
+        tvLblMonths = findViewById(R.id.tvLblMonths);
+
+        Typeface font = Typeface.createFromAsset(getAssets(), "b_nazanin.ttf");
+        tvTitle.setTypeface(font);
+        tvLblAmount.setTypeface(font);
+        tvLblRate.setTypeface(font);
+        tvLblMonths.setTypeface(font);
+        etAmount.setTypeface(font);
+        etRate.setTypeface(font);
+        etMonths.setTypeface(font);
+        btnCalc.setTypeface(font);
+        tvResult.setTypeface(font);
 
         btnCalc.setOnClickListener(new View.OnClickListener() {
             @Override
