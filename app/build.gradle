@@ -8,8 +8,25 @@ android {
         applicationId "com.pq54.installmentcalc"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
+    }
+    signingConfigs {
+        debug {
+            storeFile file(System.getenv("DEBUG_KEYSTORE_PATH") ?: "/tmp/debug-keystore.p12")
+            storePassword System.getenv("DEBUG_KEYSTORE_PASSWORD") ?: "pq54pass"
+            keyAlias System.getenv("DEBUG_KEY_ALIAS") ?: "pq54"
+            keyPassword System.getenv("DEBUG_KEY_PASSWORD") ?: "pq54pass"
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
