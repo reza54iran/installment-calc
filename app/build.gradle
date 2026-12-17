@@ -12,20 +12,21 @@ android {
         versionName "1.1"
     }
     signingConfigs {
-        debug {
-            storeFile file(System.getenv("DEBUG_KEYSTORE_PATH") ?: "/tmp/debug-keystore.p12")
-            storePassword System.getenv("DEBUG_KEYSTORE_PASSWORD") ?: "pq54pass"
-            keyAlias System.getenv("DEBUG_KEY_ALIAS") ?: "pq54"
-            keyPassword System.getenv("DEBUG_KEY_PASSWORD") ?: "pq54pass"
+        release {
+            storeFile file("debug-keystore.p12")
+            storeType "PKCS12"
+            storePassword "pq54pass"
+            keyAlias "pq54"
+            keyPassword "pq54pass"
         }
     }
     buildTypes {
         debug {
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
     }
     compileOptions {
